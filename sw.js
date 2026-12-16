@@ -1,7 +1,7 @@
 /* قطعتك - Service Worker
    عند أي تعديل على الموقع غيّر رقم VERSION أدناه ليصل التحديث للزوار. */
-const VERSION='qt-v29';
-const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','logo-head.png','logo-head.webp'];
+const VERSION='qt-v70';
+const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','logo-head.png','logo-head.webp','hero-desktop.jpg'];
 
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(VERSION).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()));
@@ -17,7 +17,7 @@ self.addEventListener('fetch',e=>{
   const url=new URL(req.url);
   if(url.origin!==location.origin)return;               // نفس الموقع فقط (لا خطوط جوجل ولا واتساب)
   if(req.mode==='navigate'){                            // الصفحات: الشبكة أولاً ثم الكاش
-    e.respondWith(fetch(req).then(r=>{
+    e.respondWith(fetch(req,{cache:'no-cache'}).then(r=>{
       const cp=r.clone();caches.open(VERSION).then(c=>c.put(req,cp));return r;
     }).catch(()=>caches.match(req).then(r=>r||caches.match('index.html')||caches.match('./'))));
     return;

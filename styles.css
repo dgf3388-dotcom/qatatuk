@@ -146,7 +146,7 @@ html[dir=ltr]{--dx:4px;--fx:-1}
 @media(prefers-reduced-motion:reduce){.btn-attn,.btn-attn::after,.btn-wa svg,.faq-cta .pop{animation:none!important}.faq-cta .pre{opacity:1;transform:none}}
 
 /* animated logo */
-:root{--logo-mask:url(logo-head.webp)}
+:root{--logo-mask:url(logo-head.png)}
 .logo-anim{position:relative;transition:transform .3s ease}
 .logo-anim:hover{transform:scale(1.04)}
 .logo.logo-anim img{animation:qtLogoIn 1.1s cubic-bezier(.2,.8,.2,1) backwards}
@@ -500,3 +500,9 @@ select:disabled{background:var(--gray);cursor:not-allowed}
   .cine-veil{display:none}.cine-beam{display:none}
   .cv{opacity:1;transform:none;transition:none}
 }
+
+/* روابط داخلية ضمن الأسئلة الشائعة والتعريف */
+.faq .faq-more{padding-top:0;margin-top:-12px}
+.faq-more a,.about-links a{color:var(--orange);font-weight:700;text-decoration:none}
+.faq-more a:hover,.about-links a:hover{text-decoration:underline}
+.about-def{color:var(--text);font-weight:600}

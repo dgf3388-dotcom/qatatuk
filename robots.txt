@@ -1,4 +1,45 @@
+# قطعتك | Qatatuk - https://www.qatatuk.com/
+# الموقع عام بالكامل ولا توجد صفحات خاصة أو لوحات إدارة. ما عدا صفحة الخطأ 404 فهي لا تُفهرس.
+
+# ---- محركات البحث التقليدية ----
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# ---- روبوتات بحث الذكاء الاصطناعي (تعرض الموقع كمصدر في الإجابات) ----
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# ---- روبوتات جمع المحتوى للتدريب (مسموحة حالياً كما كان الوضع قبل هذا التعديل) ----
+# لمنع التدريب مستقبلاً مع إبقاء روبوتات البحث أعلاه مسموحة: غيّر Allow إلى Disallow في الكتل التالية.
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# ---- بقية الروبوتات ----
 User-agent: *
 Allow: /
 
-Sitemap: https://dgf3388-dotcom.github.io/qatatuk/sitemap.xml
+Sitemap: https://www.qatatuk.com/sitemap.xml

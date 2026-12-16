@@ -18,7 +18,7 @@
       eT:'Be the first to share your experience',eP:'We only show real customer reviews here, after their requests are completed. Try the service and tell us honestly what you think.',
       t1:'Options and prices reach you before any commitment',t2:'No payment or accounts on the website',t3:'Direct, fast contact on WhatsApp',
       cta:'Share your review on WhatsApp',more:'Tried our service? Share your opinion',
-      fT:'Rate your experience with Qat\'atuk',fP:'Pick the number of stars and write your opinion; it reaches us directly on WhatsApp.',
+      fT:'Rate your experience with Qatatuk',fP:'Pick the number of stars and write your opinion; it reaches us directly on WhatsApp.',
       fS:'Stars',w:['','Poor','Fair','Good','Very good','Excellent'],fN:'Name',fC:'City',fPt:'Part you requested',fM:'Your comment',opt:'(optional)',
       phN:'e.g. Mohammed',phP:'e.g. Brake pads',phM:'Tell us honestly: reply speed, part availability, quality…',
       eR:'Choose the number of stars',eN:'Enter your name',eM:'Write a comment of at least 10 characters',send:'Send review via WhatsApp',
