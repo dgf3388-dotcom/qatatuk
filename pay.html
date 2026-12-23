@@ -140,6 +140,14 @@ html[dir=ltr] .phone span{border-right:1.5px solid var(--line);}
 @keyframes pShake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .gps-note.ok{animation:pUp .4s ease both}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+.listen{display:flex;align-items:center;justify-content:center;gap:7px;margin:10px auto 0;padding:7px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--navy);font:700 .84rem inherit;font-family:inherit;cursor:pointer;transition:.2s}
+.listen svg{width:18px;height:18px;fill:none;stroke:var(--orange);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.listen:hover{border-color:var(--orange);background:rgba(255,138,0,.06)}
+.listen.playing{border-color:var(--orange);background:rgba(255,138,0,.1)}
+.listen.playing svg{animation:pLock 1s ease-in-out infinite}
+.listen.nudge{animation:pNudge 2s ease-in-out 3}
+@keyframes pNudge{0%,100%{box-shadow:0 0 0 0 rgba(255,138,0,.45)}50%{box-shadow:0 0 0 8px rgba(255,138,0,0)}}
 :focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 @media(max-width:420px){.trust div{font-size:.72rem}.steps li{font-size:.74rem;padding:3px 8px 3px 4px;gap:4px}.steps b{width:20px;height:20px;font-size:.72rem}.back span{font-size:.82rem}.nav{gap:6px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -218,6 +226,7 @@ html[dir=ltr] .phone span{border-right:1.5px solid var(--line);}
       <div><h2 data-i18n="c3">الدفع عبر التحويل البنكي</h2><div class="sub" data-i18n="c3s">حوّل المبلغ المتفق عليه إلى الحساب التالي.</div></div></div>
     <div class="bank"><small data-i18n="ibl">رقم الآيبان (IBAN)</small><strong data-i18n="bn">حساب قطعتك</strong><div class="iban" id="iban">SA35 3010 0991 1055 0430 1915</div></div>
     <button type="button" class="btn btn-primary" id="copyIban"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><span data-i18n="copyIban">نسخ رقم الآيبان</span></button>
+    <button type="button" class="listen" id="listen" hidden aria-label="استمع إلى التعليمات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><span data-i18n="listen">استمع إلى التعليمات</span></button>
     <div style="margin-top:18px">
       <label for="receipt" data-i18n="l_rec">إرفاق صورة إيصال التحويل</label>
       <div class="file"><input id="receipt" type="file" accept="image/*"><img id="prev" alt=""></div>
@@ -251,7 +260,7 @@ html[dir=ltr] .phone span{border-right:1.5px solid var(--line);}
 (function(){
   var $=function(i){return document.getElementById(i)};
   var WA='966559600695',IBAN='SA3530100991105504301915',LINK='https://www.qatatuk.com/pay.html',maps='';
-  var EN={back:'Main site',tag:'We search for it, we source it for you.',h1:'Complete your order & pay securely',sub:'Fill in your shipping details, transfer the agreed amount, then send us the confirmation on WhatsApp.',s1:'Order',s2:'Shipping',s3:'Transfer',s4:'Confirm',t1:'Direct bank transfer',t2:'Shipping across Saudi Arabia',t3:'Confirm via WhatsApp',c1:'Order details',c1s:'Optional. Helps us match your transfer to your order.',l_order:'Order number',ifany:'(if any)',l_item:'Part / agreed amount',optl:'(optional)',ph_item:'e.g. Air filter - SAR 859',c2:'Shipping & delivery address',c2s:'We ship to all cities and regions in the Kingdom.',l_name:'Full name / Company name *',l_phone:'Mobile number *',l_region:'Region *',choose:'Choose region',l_city:'City *',l_dist:'District *',l_street:'Street name & building no. *',l_short:'Short national address *',l_unit:'Floor / Apartment / Landmark',l_notes:'Extra instructions for the courier',gps:'Share my location via GPS',e_req:'This field is required.',e_phone:'Enter a valid 9-digit mobile number starting with 5.',e_short:'Format: 4 English letters then 4 digits, e.g. RAGI2929.',c3:'Pay by bank transfer',c3s:'Transfer the agreed amount to the account below.',ibl:'IBAN',bn:'Qatatuk account',copyIban:'Copy IBAN',l_rec:'Attach transfer receipt image',rec_note:'The image is not sent automatically. After WhatsApp opens, attach the receipt in the chat before sending.',c4:'Confirm your order',c4s:'We receive your details on WhatsApp and follow up on shipping with you directly.',send:'Confirm payment & send shipping details and receipt via WhatsApp',copyLink:'Copy payment page link to send to the customer',sec:'No data is stored on the site. It is sent directly to Qatatuk on WhatsApp.',fdesc:'A Saudi platform that searches for car spare parts and sources them for you.',brand:'Qatatuk',rights:'All rights reserved.',privacy:'Privacy Policy',terms:'Terms & Conditions',
+  var EN={back:'Main site',tag:'We search for it, we source it for you.',h1:'Complete your order & pay securely',sub:'Fill in your shipping details, transfer the agreed amount, then send us the confirmation on WhatsApp.',s1:'Order',s2:'Shipping',s3:'Transfer',s4:'Confirm',t1:'Direct bank transfer',t2:'Shipping across Saudi Arabia',t3:'Confirm via WhatsApp',c1:'Order details',c1s:'Optional. Helps us match your transfer to your order.',l_order:'Order number',ifany:'(if any)',l_item:'Part / agreed amount',optl:'(optional)',ph_item:'e.g. Air filter - SAR 859',c2:'Shipping & delivery address',c2s:'We ship to all cities and regions in the Kingdom.',l_name:'Full name / Company name *',l_phone:'Mobile number *',l_region:'Region *',choose:'Choose region',l_city:'City *',l_dist:'District *',l_street:'Street name & building no. *',l_short:'Short national address *',l_unit:'Floor / Apartment / Landmark',l_notes:'Extra instructions for the courier',gps:'Share my location via GPS',e_req:'This field is required.',e_phone:'Enter a valid 9-digit mobile number starting with 5.',e_short:'Format: 4 English letters then 4 digits, e.g. RAGI2929.',c3:'Pay by bank transfer',c3s:'Transfer the agreed amount to the account below.',ibl:'IBAN',bn:'Qatatuk account',copyIban:'Copy IBAN',listen:'Listen to the instructions (Arabic)',ibanCopied:'IBAN copied',l_rec:'Attach transfer receipt image',rec_note:'The image is not sent automatically. After WhatsApp opens, attach the receipt in the chat before sending.',c4:'Confirm your order',c4s:'We receive your details on WhatsApp and follow up on shipping with you directly.',send:'Confirm payment & send shipping details and receipt via WhatsApp',copyLink:'Copy payment page link to send to the customer',sec:'No data is stored on the site. It is sent directly to Qatatuk on WhatsApp.',fdesc:'A Saudi platform that searches for car spare parts and sources them for you.',brand:'Qatatuk',rights:'All rights reserved.',privacy:'Privacy Policy',terms:'Terms & Conditions',
     copied:'Copied',copiedBtn:'Copied successfully',linkCopied:'Payment page link copied',copyFail:'Copy failed, please copy manually',gpsNo:'Your browser does not support location.',gpsWait:'Locating...',gpsOk:'Location captured: ',gpsFail:'Could not get location. Allow location access and try again.',fix:'Please complete the required fields correctly.',
     m_title:'*New order - payment confirmation & shipping details | Qatatuk*',m_ord:'Order no.: ',m_item:'Part / amount: ',m_rec:'*Recipient*',m_name:'Name: ',m_ph:'Mobile: ',m_ship:'*Shipping address*',m_reg:'Region: ',m_city:'City: ',m_dist:'District: ',m_str:'Street & building: ',m_nat:'National address: ',m_unit:'Floor / apt / landmark: ',m_notes:'Instructions: ',m_map:'Map location: ',m_pay:'Payment method: bank transfer',m_rcp:'I will attach the transfer receipt image in this chat.'};
   var AR={copiedBtn:'تم النسخ بنجاح',linkCopied:'تم نسخ رابط صفحة الدفع',copyFail:'تعذّر النسخ، انسخ يدويًا',gpsNo:'المتصفح لا يدعم تحديد الموقع.',gpsWait:'جارٍ تحديد الموقع...',gpsOk:'تم تحديد الموقع: ',gpsFail:'تعذّر تحديد الموقع. اسمح للمتصفح بالوصول للموقع ثم أعد المحاولة.',fix:'يرجى تعبئة الحقول المطلوبة بشكل صحيح.',
@@ -272,12 +281,33 @@ html[dir=ltr] .phone span{border-right:1.5px solid var(--line);}
   $('lang').onclick=function(){lang=lang==='en'?'ar':'en';try{localStorage.setItem('qt_lang',lang)}catch(e){}apply()};
   $('yr').textContent=new Date().getFullYear();
   function toast(t){var e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(function(){e.classList.remove('show')},2200)}
-  function copy(txt,btn,okMsg){
-    function done(){if(btn){var s=btn.querySelector('span'),o=s.textContent;s.textContent=T('copiedBtn');btn.classList.add('ok');setTimeout(function(){s.textContent=o;btn.classList.remove('ok')},2200)}else toast(okMsg)}
-    function fb(){var t=document.createElement('textarea');t.value=txt;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){toast(T('copyFail'))}document.body.removeChild(t)}
-    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(done,fb)}else fb();
+  function copy(txt,btn,okMsg,cb){
+    function done(){if(btn){var s=btn.querySelector('span'),o=s.textContent;s.textContent=T('copiedBtn');btn.classList.add('ok');setTimeout(function(){s.textContent=o;btn.classList.remove('ok')},2200)}else toast(okMsg);if(cb)cb()}
+    function sync(){var t=document.createElement('textarea');t.value=txt;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:0;opacity:0;font-size:16px';document.body.appendChild(t);t.select();t.setSelectionRange(0,txt.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(t);return ok}
+    if(sync()){done();return}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(done,function(){toast(T('copyFail'))})}else toast(T('copyFail'));
   }
-  $('copyIban').onclick=function(){copy(IBAN,this)};
+  /* الرسالة الصوتية: ملف MP3 يُحمَّل بعد اكتمال الصفحة، وتعمل مرة واحدة في الجلسة بعد نسخ الآيبان */
+  var au=null,auOK=false,played=false,lb=$('listen');
+  try{played=sessionStorage.getItem('qt_guide')==='1'}catch(e){}
+  function initAudio(){
+    au=new Audio();au.preload='auto';au.volume=.85;
+    au.addEventListener('canplaythrough',function(){auOK=true;lb.hidden=false},{once:true});
+    au.addEventListener('error',function(){auOK=false;lb.hidden=true});
+    au.addEventListener('play',function(){lb.classList.add('playing')});
+    ['pause','ended'].forEach(function(e){au.addEventListener(e,function(){lb.classList.remove('playing')})});
+    au.src='iban-guide.mp3';au.load();
+  }
+  window.addEventListener('load',function(){setTimeout(initAudio,1200)});
+  function playGuide(auto){
+    if(!au||!auOK)return;
+    try{au.currentTime=0}catch(e){}
+    var p=au.play();
+    if(p&&p.catch)p.catch(function(){if(auto){lb.hidden=false;lb.classList.add('nudge');setTimeout(function(){lb.classList.remove('nudge')},6500)}});
+    if(auto){played=true;try{sessionStorage.setItem('qt_guide','1')}catch(e){}}
+  }
+  lb.onclick=function(){if(au&&!au.paused&&!au.ended){au.pause();au.currentTime=0}else playGuide(false)};
+  $('copyIban').onclick=function(){var b=this;copy(IBAN,b,'',function(){if(!played)playGuide(true)})};
   $('copyLink').onclick=function(){copy(LINK,null,T('linkCopied'))};
   $('receipt').onchange=function(){var f=this.files&&this.files[0],p=$('prev');if(!f){p.style.display='none';return}p.src=URL.createObjectURL(f);p.style.display='block'};
   $('gps').onclick=function(){
