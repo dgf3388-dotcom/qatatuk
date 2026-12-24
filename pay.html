@@ -148,6 +148,13 @@ html[dir=ltr] .phone span{border-right:1.5px solid var(--line);}
 .listen.playing svg{animation:pLock 1s ease-in-out infinite}
 .listen.nudge{animation:pNudge 2s ease-in-out 3}
 @keyframes pNudge{0%,100%{box-shadow:0 0 0 0 rgba(255,138,0,.45)}50%{box-shadow:0 0 0 8px rgba(255,138,0,0)}}
+
+.gps-note.warn{color:#9a3412;font-weight:700}
+.auto-note{margin-top:8px;font-size:.82rem;color:#9a3412;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:8px 10px}
+input.auto,select.auto{background:rgba(255,138,0,.07);border-color:#f5b062}
+.btn.busy{opacity:.8;cursor:progress}
+.btn.busy svg{animation:pSpin 1s linear infinite}
+@keyframes pSpin{to{transform:rotate(360deg)}}
 :focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 @media(max-width:420px){.trust div{font-size:.72rem}.steps li{font-size:.74rem;padding:3px 8px 3px 4px;gap:4px}.steps b{width:20px;height:20px;font-size:.72rem}.back span{font-size:.82rem}.nav{gap:6px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -217,6 +224,7 @@ html[dir=ltr] .phone span{border-right:1.5px solid var(--line);}
       <div class="full">
         <button type="button" class="btn btn-outline" id="gps"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span data-i18n="gps">تحديد موقعي عبر GPS</span></button>
         <div class="gps-note" id="gpsNote" aria-live="polite"></div>
+        <div class="auto-note" id="autoNote" hidden data-i18n="autoNote">تمت تعبئة الحقول المظلّلة تلقائيًا من موقعك. يرجى مراجعتها وتعديلها عند وجود أي خطأ.</div>
       </div>
     </div>
   </section>
@@ -260,10 +268,10 @@ html[dir=ltr] .phone span{border-right:1.5px solid var(--line);}
 (function(){
   var $=function(i){return document.getElementById(i)};
   var WA='966559600695',IBAN='SA3530100991105504301915',LINK='https://www.qatatuk.com/pay.html',maps='';
-  var EN={back:'Main site',tag:'We search for it, we source it for you.',h1:'Complete your order & pay securely',sub:'Fill in your shipping details, transfer the agreed amount, then send us the confirmation on WhatsApp.',s1:'Order',s2:'Shipping',s3:'Transfer',s4:'Confirm',t1:'Direct bank transfer',t2:'Shipping across Saudi Arabia',t3:'Confirm via WhatsApp',c1:'Order details',c1s:'Optional. Helps us match your transfer to your order.',l_order:'Order number',ifany:'(if any)',l_item:'Part / agreed amount',optl:'(optional)',ph_item:'e.g. Air filter - SAR 859',c2:'Shipping & delivery address',c2s:'We ship to all cities and regions in the Kingdom.',l_name:'Full name / Company name *',l_phone:'Mobile number *',l_region:'Region *',choose:'Choose region',l_city:'City *',l_dist:'District *',l_street:'Street name & building no. *',l_short:'Short national address *',l_unit:'Floor / Apartment / Landmark',l_notes:'Extra instructions for the courier',gps:'Share my location via GPS',e_req:'This field is required.',e_phone:'Enter a valid 9-digit mobile number starting with 5.',e_short:'Format: 4 English letters then 4 digits, e.g. RAGI2929.',c3:'Pay by bank transfer',c3s:'Transfer the agreed amount to the account below.',ibl:'IBAN',bn:'Qatatuk account',copyIban:'Copy IBAN',listen:'Listen to the instructions (Arabic)',ibanCopied:'IBAN copied',l_rec:'Attach transfer receipt image',rec_note:'The image is not sent automatically. After WhatsApp opens, attach the receipt in the chat before sending.',c4:'Confirm your order',c4s:'We receive your details on WhatsApp and follow up on shipping with you directly.',send:'Confirm payment & send shipping details and receipt via WhatsApp',copyLink:'Copy payment page link to send to the customer',sec:'No data is stored on the site. It is sent directly to Qatatuk on WhatsApp.',fdesc:'A Saudi platform that searches for car spare parts and sources them for you.',brand:'Qatatuk',rights:'All rights reserved.',privacy:'Privacy Policy',terms:'Terms & Conditions',
-    copied:'Copied',copiedBtn:'Copied successfully',linkCopied:'Payment page link copied',copyFail:'Copy failed, please copy manually',gpsNo:'Your browser does not support location.',gpsWait:'Locating...',gpsOk:'Location captured: ',gpsFail:'Could not get location. Allow location access and try again.',fix:'Please complete the required fields correctly.',
+  var EN={back:'Main site',tag:'We search for it, we source it for you.',h1:'Complete your order & pay securely',sub:'Fill in your shipping details, transfer the agreed amount, then send us the confirmation on WhatsApp.',s1:'Order',s2:'Shipping',s3:'Transfer',s4:'Confirm',t1:'Direct bank transfer',t2:'Shipping across Saudi Arabia',t3:'Confirm via WhatsApp',c1:'Order details',c1s:'Optional. Helps us match your transfer to your order.',l_order:'Order number',ifany:'(if any)',l_item:'Part / agreed amount',optl:'(optional)',ph_item:'e.g. Air filter - SAR 859',c2:'Shipping & delivery address',c2s:'We ship to all cities and regions in the Kingdom.',l_name:'Full name / Company name *',l_phone:'Mobile number *',l_region:'Region *',choose:'Choose region',l_city:'City *',l_dist:'District *',l_street:'Street name & building no. *',l_short:'Short national address *',l_unit:'Floor / Apartment / Landmark',l_notes:'Extra instructions for the courier',e_req:'This field is required.',e_phone:'Enter a valid 9-digit mobile number starting with 5.',e_short:'Format: 4 English letters then 4 digits, e.g. RAGI2929.',c3:'Pay by bank transfer',c3s:'Transfer the agreed amount to the account below.',ibl:'IBAN',bn:'Qatatuk account',copyIban:'Copy IBAN',listen:'Listen to the instructions (Arabic)',ibanCopied:'IBAN copied',l_rec:'Attach transfer receipt image',rec_note:'The image is not sent automatically. After WhatsApp opens, attach the receipt in the chat before sending.',c4:'Confirm your order',c4s:'We receive your details on WhatsApp and follow up on shipping with you directly.',send:'Confirm payment & send shipping details and receipt via WhatsApp',copyLink:'Copy payment page link to send to the customer',sec:'No data is stored on the site. It is sent directly to Qatatuk on WhatsApp.',fdesc:'A Saudi platform that searches for car spare parts and sources them for you.',brand:'Qatatuk',rights:'All rights reserved.',privacy:'Privacy Policy',terms:'Terms & Conditions',
+    copied:'Copied',copiedBtn:'Copied successfully',linkCopied:'Payment page link copied',copyFail:'Copy failed, please copy manually',gpsNo:'Your browser does not support location.',gpsWait:'Locating...',gps:'Detect my location (GPS)',gpsBusy:'Locating with high accuracy...',acc:'accuracy',meter:'m',gpsFilled:'Address filled from your location',gpsNoAddr:'Location captured, but the address could not be filled automatically. Please enter it manually',gpsLow:'Accuracy is low; please review the address.',gpsDenied:'Location permission denied. Allow location access in your browser settings and try again.',gpsTimeout:'Location timed out. Move to an open area and try again.',viewMap:'View on map',autoNote:'Highlighted fields were filled automatically from your location. Please review and edit them if anything is wrong.',gpsOk:'Location captured',gpsFail:'Could not get location. Allow location access and try again.',fix:'Please complete the required fields correctly.',
     m_title:'*New order - payment confirmation & shipping details | Qatatuk*',m_ord:'Order no.: ',m_item:'Part / amount: ',m_rec:'*Recipient*',m_name:'Name: ',m_ph:'Mobile: ',m_ship:'*Shipping address*',m_reg:'Region: ',m_city:'City: ',m_dist:'District: ',m_str:'Street & building: ',m_nat:'National address: ',m_unit:'Floor / apt / landmark: ',m_notes:'Instructions: ',m_map:'Map location: ',m_pay:'Payment method: bank transfer',m_rcp:'I will attach the transfer receipt image in this chat.'};
-  var AR={copiedBtn:'تم النسخ بنجاح',linkCopied:'تم نسخ رابط صفحة الدفع',copyFail:'تعذّر النسخ، انسخ يدويًا',gpsNo:'المتصفح لا يدعم تحديد الموقع.',gpsWait:'جارٍ تحديد الموقع...',gpsOk:'تم تحديد الموقع: ',gpsFail:'تعذّر تحديد الموقع. اسمح للمتصفح بالوصول للموقع ثم أعد المحاولة.',fix:'يرجى تعبئة الحقول المطلوبة بشكل صحيح.',
+  var AR={copiedBtn:'تم النسخ بنجاح',linkCopied:'تم نسخ رابط صفحة الدفع',copyFail:'تعذّر النسخ، انسخ يدويًا',gpsNo:'المتصفح لا يدعم تحديد الموقع.',gpsWait:'جارٍ تحديد الموقع...',gps:'تحديد موقعي عبر GPS',gpsBusy:'جارٍ تحديد موقعك بدقة عالية...',acc:'الدقة',meter:'م',gpsFilled:'تمت تعبئة العنوان من موقعك',gpsNoAddr:'تم تحديد الموقع لكن تعذّرت تعبئة العنوان تلقائيًا، يرجى إدخاله يدويًا',gpsLow:'الدقة منخفضة، يرجى مراجعة العنوان.',gpsDenied:'تم رفض إذن الموقع. اسمح بالوصول للموقع من إعدادات المتصفح ثم أعد المحاولة.',gpsTimeout:'انتهت مهلة تحديد الموقع. انتقل إلى مكان مفتوح وأعد المحاولة.',viewMap:'عرض على الخريطة',gpsOk:'تم تحديد الموقع',gpsFail:'تعذّر تحديد الموقع. اسمح للمتصفح بالوصول للموقع ثم أعد المحاولة.',fix:'يرجى تعبئة الحقول المطلوبة بشكل صحيح.',
     m_title:'*طلب جديد - تأكيد الدفع وبيانات الشحن | قطعتك*',m_ord:'رقم الطلب: ',m_item:'القطعة / المبلغ: ',m_rec:'*بيانات المستلم*',m_name:'الاسم: ',m_ph:'الجوال: ',m_ship:'*عنوان الشحن*',m_reg:'المنطقة: ',m_city:'المدينة: ',m_dist:'الحي: ',m_str:'الشارع والمبنى: ',m_nat:'العنوان الوطني: ',m_unit:'الدور / الشقة / علامة: ',m_notes:'تعليمات: ',m_map:'الموقع على الخريطة: ',m_pay:'طريقة الدفع: تحويل بنكي',m_rcp:'سأرفق صورة إيصال التحويل في هذه المحادثة.'};
   var lang='ar';try{lang=localStorage.getItem('qt_lang')==='en'?'en':'ar'}catch(e){}
   var ARtxt={};
@@ -310,14 +318,68 @@ html[dir=ltr] .phone span{border-right:1.5px solid var(--line);}
   $('copyIban').onclick=function(){var b=this;copy(IBAN,b,'',function(){if(!played)playGuide(true)})};
   $('copyLink').onclick=function(){copy(LINK,null,T('linkCopied'))};
   $('receipt').onchange=function(){var f=this.files&&this.files[0],p=$('prev');if(!f){p.style.display='none';return}p.src=URL.createObjectURL(f);p.style.display='block'};
+  /* تحديد الموقع بدقة عالية ثم تعبئة العنوان تلقائيًا (قابلة للتعديل) */
+  var gpsBusy=false,gpsAcc=null,AUTO=['region','city','district','street'];
+  var RG=[[/شرقي|eastern|ash sharqiyah/i,'الشرقية'],[/رياض|riyadh/i,'الرياض'],[/مكة|makkah|mecca/i,'مكة المكرمة'],[/مدينة|madinah|medina/i,'المدينة المنورة'],[/قصيم|qassim|qasim/i,'القصيم'],[/عسير|asir/i,'عسير'],[/تبوك|tabuk/i,'تبوك'],[/حائل|hail|ha'il/i,'حائل'],[/شمالية|northern/i,'الحدود الشمالية'],[/جازان|جيزان|jazan|jizan/i,'جازان'],[/نجران|najran/i,'نجران'],[/باحة|baha/i,'الباحة'],[/جوف|jouf|jawf/i,'الجوف']];
+  AUTO.forEach(function(id){var el=$(id);['input','change'].forEach(function(ev){el.addEventListener(ev,function(e){if(e.isTrusted){el.dataset.manual='1';el.classList.remove('auto');autoNoteUpdate()}})})});
+  function autoNoteUpdate(){var any=AUTO.some(function(i){return $(i).classList.contains('auto')});$('autoNote').hidden=!any}
+  function setAuto(id,val){
+    var el=$(id);if(!val||el.dataset.manual==='1')return false;
+    if(id==='region'){var ok=false;for(var i=0;i<el.options.length;i++)if(el.options[i].value===val){el.selectedIndex=i;ok=true;break}if(!ok)return false}
+    else el.value=val;
+    el.classList.add('auto');mark(el,true);return true;
+  }
+  function pickRegion(s){if(!s)return '';for(var i=0;i<RG.length;i++)if(RG[i][0].test(s))return RG[i][1];return ''}
+  function clean(s){return (s||'').replace(/^\s*(حي|حى|district|neighbou?rhood)\s+/i,'').trim()}
+  function setBusy(on){gpsBusy=on;var b=$('gps');b.disabled=on;b.classList.toggle('busy',on);b.querySelector('span').textContent=T(on?'gpsBusy':'gps')}
+  function mapLink(lat,lon){return 'https://www.google.com/maps?q='+lat.toFixed(6)+','+lon.toFixed(6)}
+  function showNote(cls,txt,link){
+    var n=$('gpsNote');n.className='gps-note '+cls;n.textContent=txt;
+    if(link){var a=document.createElement('a');a.href=link;a.target='_blank';a.rel='noopener';a.textContent=T('viewMap');a.style.cssText='margin-inline-start:8px;color:var(--navy);font-weight:800;text-decoration:underline';n.appendChild(a)}
+  }
+  function accTxt(a){return Math.round(a)+' '+T('meter')}
+  function reverse(lat,lon,acc){
+    var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},9000);
+    var u='https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&zoom=18&accept-language='+(lang==='en'?'en':'ar')+'&lat='+lat+'&lon='+lon;
+    fetch(u,ctl?{signal:ctl.signal}:{}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+      clearTimeout(tm);var ad=(j&&j.address)||{};
+      var region=pickRegion(ad.state||ad.region||ad.province||'')||pickRegion(ad.county||'');
+      var city=ad.city||ad.town||ad.village||ad.municipality||ad.county||'';
+      var dist=clean(ad.suburb||ad.neighbourhood||ad.quarter||ad.city_district||ad.residential||'');
+      var st=[ad.road||ad.pedestrian||ad.footway||'',ad.house_number||''].filter(Boolean).join(' ');
+      var n=0;[['region',region],['city',city],['district',dist],['street',st]].forEach(function(p){if(setAuto(p[0],p[1]))n++});
+      autoNoteUpdate();
+      showNote(acc>100?'warn':'ok',(n?T('gpsFilled'):T('gpsNoAddr'))+' ('+T('acc')+' ±'+accTxt(acc)+')'+(acc>100?' '+T('gpsLow'):''),maps);
+      setBusy(false);
+    }).catch(function(){clearTimeout(tm);showNote('warn',T('gpsNoAddr')+' ('+T('acc')+' ±'+accTxt(acc)+')',maps);setBusy(false)});
+  }
   $('gps').onclick=function(){
-    var n=$('gpsNote');n.className='gps-note';
-    if(!navigator.geolocation){n.textContent=T('gpsNo');return}
-    n.textContent=T('gpsWait');
-    navigator.geolocation.getCurrentPosition(function(p){
-      maps='https://www.google.com/maps?q='+p.coords.latitude.toFixed(6)+','+p.coords.longitude.toFixed(6);
-      n.className='gps-note ok';n.textContent=T('gpsOk')+maps;
-    },function(){n.textContent=T('gpsFail')},{enableHighAccuracy:true,timeout:15000});
+    if(gpsBusy)return;
+    if(!navigator.geolocation){showNote('',T('gpsNo'));return}
+    setBusy(true);showNote('',T('gpsWait'));
+    var best=null,finished=false,wid=null,tm=null;
+    function finish(){
+      if(finished)return;finished=true;
+      try{navigator.geolocation.clearWatch(wid)}catch(e){}clearTimeout(tm);
+      if(!best){showNote('warn',T('gpsFail'));setBusy(false);return}
+      var c=best.coords;gpsAcc=c.accuracy;maps=mapLink(c.latitude,c.longitude);
+      showNote('ok',T('gpsOk')+' ±'+accTxt(c.accuracy),maps);
+      reverse(c.latitude,c.longitude,c.accuracy);
+    }
+    function onPos(p){
+      if(finished)return;
+      if(!best||p.coords.accuracy<best.coords.accuracy)best=p;
+      showNote('',T('gpsWait')+' ('+T('acc')+' ±'+accTxt(best.coords.accuracy)+')');
+      if(best.coords.accuracy<=20)finish();
+    }
+    function onErr(e){
+      if(finished)return;
+      if(best){finish();return}
+      finished=true;try{navigator.geolocation.clearWatch(wid)}catch(x){}clearTimeout(tm);
+      showNote('warn',T(e&&e.code===1?'gpsDenied':e&&e.code===3?'gpsTimeout':'gpsFail'));setBusy(false);
+    }
+    wid=navigator.geolocation.watchPosition(onPos,onErr,{enableHighAccuracy:true,maximumAge:0,timeout:20000});
+    tm=setTimeout(function(){if(best)finish();else onErr({code:3})},15000);
   };
   function norm(v){return v.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/\D/g,'')}
   $('phone').oninput=function(){this.value=norm(this.value)};
