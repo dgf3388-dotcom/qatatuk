@@ -1,7 +1,7 @@
 /* قطعتك - Service Worker
    عند أي تعديل على الموقع غيّر رقم VERSION أدناه ليصل التحديث للزوار. */
-const VERSION='qt-v86';
-const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','logo-head.png','logo-head.webp','hero-desktop.jpg','clock.js','daily.js'];
+const VERSION='qt-v87';
+const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','logo-head.png','logo-head.webp','hero-desktop.jpg','clock.js','daily.js','preset.js'];
 
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(VERSION).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()));

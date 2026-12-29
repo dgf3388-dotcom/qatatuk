@@ -38,7 +38,7 @@ const AR={};
 document.querySelectorAll('[data-i18n]').forEach(e=>AR[e.dataset.i18n]=AR[e.dataset.i18n]||e.textContent);
 const ARPH={};document.querySelectorAll('[data-i18n-ph]').forEach(e=>ARPH[e.dataset.i18nPh]=e.getAttribute('placeholder'));
 const ENPH={ph_engine:EN.ph_engine,ph_search:EN.ph_search,ph_model_other:EN.ph_model_other,ph_trim_other:EN.ph_trim_other};
-let lang=localStorage.getItem('qt_lang')||'ar';
+let lang=window.QT_FORCE_AR?'ar':(localStorage.getItem('qt_lang')||'ar');
 window.QT_I18N={get lang(){return lang},t:k=>JS[lang][k]||k,onChange:[],
  set(l){lang=l;try{localStorage.setItem('qt_lang',l)}catch(e){}apply()}};
 function apply(){
@@ -46,7 +46,7 @@ function apply(){
  document.body.style.fontFamily=lang==='ar'?"'Cairo','IBM Plex Sans Arabic',system-ui,sans-serif":"'Cairo',system-ui,sans-serif";
  document.querySelectorAll('[data-i18n]').forEach(e=>{const k=e.dataset.i18n;e.textContent=lang==='ar'?AR[k]:(EN[k]||AR[k])});
  document.querySelectorAll('[data-i18n-ph]').forEach(e=>e.setAttribute('placeholder',(lang==='ar'?ARPH:ENPH)[e.dataset.i18nPh]));
- document.title=lang==='ar'?'قطعتك (Qatatuk) | البحث عن قطع غيار السيارات وتوفيرها في السعودية':"Qatatuk | Car Spare Parts Sourcing in Saudi Arabia";
+ if(!window.QT_KEEP_TITLE)document.title=lang==='ar'?'قطعتك (Qatatuk) | البحث عن قطع غيار السيارات وتوفيرها في السعودية':"Qatatuk | Car Spare Parts Sourcing in Saudi Arabia";
  const b=document.getElementById('langBtn');if(b)b.textContent=lang==='ar'?'English':'العربية';
  QT_I18N.onChange.forEach(f=>f());
 }
