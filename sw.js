@@ -1,6 +1,6 @@
 /* قطعتك - Service Worker
    عند أي تعديل على الموقع غيّر رقم VERSION أدناه ليصل التحديث للزوار. */
-const VERSION='qt-v87';
+const VERSION='qt-v88';
 const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','logo-head.png','logo-head.webp','hero-desktop.jpg','clock.js','daily.js','preset.js'];
 
 self.addEventListener('install',e=>{
